@@ -26,7 +26,7 @@ jobs:
       - name: Set up GitVersion
         uses: gittools/actions/gitversion/setup@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
-          versionSpec: "6.8.2"
+          versionSpec: "7.x"
 
       - name: Calculate version
         id: gitversion
