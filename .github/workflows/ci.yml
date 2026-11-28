@@ -36,7 +36,7 @@ jobs:
       - name: Set up GitVersion
         uses: gittools/actions/gitversion/setup@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
-          versionSpec: "6.8.2"
+          versionSpec: "7.x"
 
       - name: Calculate GitVersion
         uses: gittools/actions/gitversion/execute@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
