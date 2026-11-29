@@ -40,6 +40,7 @@ ALLOWED_ROUTES = {
     ("POST", "/api/show"),
 }
 MAX_REQUEST_BODY_BYTES = 64 * 1024 * 1024
+MAX_LOG_MESSAGE_CHARS = 2048
 
 
 def route_is_allowed(method: str, path: str) -> bool:
@@ -62,6 +63,15 @@ def sanitise_log_text(value: str) -> str:
         f"\\x{ord(char):02x}" if ord(char) < 0x20 or 0x7F <= ord(char) <= 0x9F else char
         for char in safe_text
     )
+
+
+def bound_log_text(value: str, max_chars: int = MAX_LOG_MESSAGE_CHARS) -> str:
+    if len(value) <= max_chars:
+        return value
+    suffix = f"...[truncated {len(value) - max_chars} chars]"
+    prefix_len = max(0, max_chars - len(suffix))
+    suffix = f"...[truncated {len(value) - prefix_len} chars]"
+    return f"{value[:prefix_len]}{suffix}"
 
 
 def sanitise_response_header(name: str, value: str) -> tuple[str, str] | None:
@@ -362,8 +372,15 @@ class ProxyHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
+        method = getattr(self, "command", "-")
+        request_version = getattr(self, "request_version", "-")
+        path = getattr(self, "path", "").split("?", 1)[0]
+        request_line = f"{method} {path} {request_version}"
+        self.log_message('"%s" %s %s', request_line, str(code), str(size))
+
     def log_message(self, fmt: str, *args: Any) -> None:
-        LOG.info("%s - %s", self.client_address[0], sanitise_log_text(fmt % args))
+        LOG.info("%s - %s", self.client_address[0], bound_log_text(sanitise_log_text(fmt % args)))
 
 
 def main(argv: list[str] | None = None) -> int:
