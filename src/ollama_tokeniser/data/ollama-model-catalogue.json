@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-23",
+  "generated_at": "2026-12-07",
   "models": {
     "alfred": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
@@ -229,6 +229,10 @@
       "reason": "embedding routes are outside this chat and generate proxy",
       "status": "unsupported"
     },
+    "ergo": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
     "everythinglm": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
@@ -258,6 +262,10 @@
       "status": "unsupported"
     },
     "flint": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "flint-1.1": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
@@ -298,6 +306,10 @@
       "status": "unsupported"
     },
     "glm-5.3-flash": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "glm-5.4": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
@@ -553,6 +565,10 @@
       "reason": "vision input requires model-specific image-token accounting",
       "status": "unsupported"
     },
+    "medgemma2": {
+      "reason": "vision input requires model-specific image-token accounting",
+      "status": "unsupported"
+    },
     "meditron": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
@@ -644,6 +660,10 @@
     "mixtral": {
       "status": "mapped",
       "tokenizer": "mistralai/Mixtral-8x7B-Instruct-v0.1"
+    },
+    "molmo3": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
     },
     "moondream": {
       "reason": "vision input requires model-specific image-token accounting",
@@ -910,6 +930,10 @@
       "status": "unsupported"
     },
     "qwen3.8-flash-next": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "qwen4": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
