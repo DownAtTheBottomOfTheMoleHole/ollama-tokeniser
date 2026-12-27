@@ -105,6 +105,25 @@ def test_bound_log_text_truncates_to_fixed_maximum():
     assert bound.endswith(" chars]")
 
 
+@pytest.mark.parametrize("length", [2049, 2127, 2140, 3027, 10000])
+def test_bound_log_text_handles_truncation_count_digit_boundaries(length):
+    bound = bound_log_text("a" * length)
+
+    assert len(bound) == MAX_LOG_MESSAGE_CHARS
+    prefix, suffix = bound.split("...[truncated ")
+    assert suffix == f"{length - len(prefix)} chars]"
+
+
+@pytest.mark.parametrize("limit", [0, 1, 10, 20])
+def test_bound_log_text_respects_limits_shorter_than_suffix(limit):
+    assert len(bound_log_text("a" * 100, limit)) <= limit
+
+
+def test_bound_log_text_rejects_negative_limit():
+    with pytest.raises(ValueError, match="cannot be negative"):
+        bound_log_text("message", -1)
+
+
 def test_tokenizer_loading_log_sanitises_model_on_cache_miss(monkeypatch, caplog):
     model = "qwen2.5-coder:latest\nFORGED LOG ENTRY"
     tokenizer_name = "org/tokenizer\nFORGED TOKENIZER ENTRY"

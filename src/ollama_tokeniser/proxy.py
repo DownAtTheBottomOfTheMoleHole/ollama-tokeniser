@@ -66,12 +66,17 @@ def sanitise_log_text(value: str) -> str:
 
 
 def bound_log_text(value: str, max_chars: int = MAX_LOG_MESSAGE_CHARS) -> str:
+    if max_chars < 0:
+        raise ValueError("max_chars cannot be negative")
     if len(value) <= max_chars:
         return value
-    suffix = f"...[truncated {len(value) - max_chars} chars]"
-    prefix_len = max(0, max_chars - len(suffix))
-    suffix = f"...[truncated {len(value) - prefix_len} chars]"
-    return f"{value[:prefix_len]}{suffix}"
+    prefix_len = max_chars
+    while True:
+        suffix = f"...[truncated {len(value) - prefix_len} chars]"
+        next_prefix_len = max(0, max_chars - len(suffix))
+        if next_prefix_len == prefix_len:
+            return f"{value[:prefix_len]}{suffix}"[:max_chars]
+        prefix_len = next_prefix_len
 
 
 def sanitise_response_header(name: str, value: str) -> tuple[str, str] | None:
