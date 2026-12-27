@@ -5,9 +5,11 @@ from io import BytesIO
 import pytest
 
 from ollama_tokeniser.proxy import (
+    MAX_LOG_MESSAGE_CHARS,
     ProxyConfig,
     ProxyHandler,
     TokenizingProxy,
+    bound_log_text,
     filter_tag_payload,
     host_header_is_loopback,
     origin_header_is_loopback,
@@ -96,6 +98,32 @@ def test_sanitise_log_text_escapes_c0_and_c1_controls():
     assert sanitise_log_text("before\x1b[2J\x7f\x85after") == "before\\x1b[2J\\x7f\\x85after"
 
 
+def test_bound_log_text_truncates_to_fixed_maximum():
+    bound = bound_log_text("a" * (MAX_LOG_MESSAGE_CHARS + 500))
+
+    assert len(bound) == MAX_LOG_MESSAGE_CHARS
+    assert bound.endswith(" chars]")
+
+
+@pytest.mark.parametrize("length", [2049, 2127, 2140, 3027, 10000])
+def test_bound_log_text_handles_truncation_count_digit_boundaries(length):
+    bound = bound_log_text("a" * length)
+
+    assert len(bound) == MAX_LOG_MESSAGE_CHARS
+    prefix, suffix = bound.split("...[truncated ")
+    assert suffix == f"{length - len(prefix)} chars]"
+
+
+@pytest.mark.parametrize("limit", [0, 1, 10, 20])
+def test_bound_log_text_respects_limits_shorter_than_suffix(limit):
+    assert len(bound_log_text("a" * 100, limit)) <= limit
+
+
+def test_bound_log_text_rejects_negative_limit():
+    with pytest.raises(ValueError, match="cannot be negative"):
+        bound_log_text("message", -1)
+
+
 def test_tokenizer_loading_log_sanitises_model_on_cache_miss(monkeypatch, caplog):
     model = "qwen2.5-coder:latest\nFORGED LOG ENTRY"
     tokenizer_name = "org/tokenizer\nFORGED TOKENIZER ENTRY"
@@ -168,3 +196,17 @@ def test_read_body_rejects_negative_content_length():
 
     with pytest.raises(ValueError, match="cannot be negative"):
         handler._read_body()
+
+
+def test_log_request_strips_query_string(caplog):
+    handler = ProxyHandler.__new__(ProxyHandler)
+    handler.client_address = ("127.0.0.1", 11435)
+    handler.command = "GET"
+    handler.request_version = "HTTP/1.1"
+    handler.path = "/api/tags?keep=this-out-of-logs"
+
+    with caplog.at_level(logging.INFO, logger="ollama-tokeniser-proxy"):
+        handler.log_request(200, 123)
+
+    assert "GET /api/tags HTTP/1.1" in caplog.text
+    assert "keep=this-out-of-logs" not in caplog.text
