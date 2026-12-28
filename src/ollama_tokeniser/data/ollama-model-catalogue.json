@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-21",
   "models": {
     "alfred": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
@@ -50,6 +50,10 @@
       "status": "unsupported"
     },
     "clef": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "clef-2": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
@@ -122,6 +126,10 @@
       "status": "unsupported"
     },
     "d3": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "d3.1-nano": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
@@ -226,6 +234,10 @@
       "status": "unsupported"
     },
     "embeddinggemma-2": {
+      "reason": "embedding routes are outside this chat and generate proxy",
+      "status": "unsupported"
+    },
+    "embeddinggemma-biomed": {
       "reason": "embedding routes are outside this chat and generate proxy",
       "status": "unsupported"
     },
@@ -621,6 +633,14 @@
       "status": "mapped",
       "tokenizer": "mistralai/Mistral-7B-Instruct-v0.3"
     },
+    "mistral-5-flash": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "mistral-5-nano": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
     "mistral-large": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
@@ -665,11 +685,19 @@
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
+    "molmoweb2": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
     "moondream": {
       "reason": "vision input requires model-specific image-token accounting",
       "status": "unsupported"
     },
     "muse-glimmer": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "muse-glimmer-1.5": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
@@ -698,6 +726,10 @@
       "status": "unsupported"
     },
     "nemotron-3.5-bolt": {
+      "reason": "exact public tokenizer mapping has not yet been confirmed",
+      "status": "unsupported"
+    },
+    "nemotron-3.5-decision": {
       "reason": "exact public tokenizer mapping has not yet been confirmed",
       "status": "unsupported"
     },
